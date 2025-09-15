@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestión{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Orbitron:wght@400..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400..700;1,400..700&display=swap');
+    </style>
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{% static 'tablas/usuario.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'media/imagenesLogin/logotitulo.png' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <nav class="sidebar">
+        <a href="#">
+            <img src="{% static 'media/imagenesLogin/logotitulo.png' %}" alt="InnovaFix Logo" class="logo-innova">
+        </a>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a class="nav-link" href="{% url 'proveedor_listar' %}">Proveedores</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'ingreso_listar' %}">Ingresos</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'producto_listar' %}">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'usuario_listar' %}">Usuarios</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'rol_listar' %}">Rol</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'venta_listar' %}">Venta</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'cliente_listar' %}">Cliente</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'equipo_listar' %}">Mantenimiento de Equipos</a></li>
+            <li>
+              <a class="nav-link dropdown-toggle" data-bs-toggle="collapse" href="#reportesMenu" role="button" aria-expanded="false" aria-controls="reportesMenu">
+                Reportes
+              </a>
+              <div class="collapse" id="reportesMenu">
+                <ul class="nav flex-column ms-3">
+                    <li><a class="nav-link" href="{% url 'vista_ingreso_info_listar' %}">Vista Ingreso Info</a></li>
+                    <li><a class="nav-link" href="{% url 'vista_compra_venta_listar' %}">Vista Compra Venta</a></li>
+                    <li><a class="nav-link" href="{% url 'vista_proceso_ingreso_listar' %}">Vista Proceso Ingreso</a></li>
+                </ul>
+              </div>
+            </li>
+        </ul>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn-logout w-100">
+              <i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión
+            </button>
+        </form>
+    </nav>
+    {% endif %}
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+  particlesJS.load('particles-js', '{% static "inicio/particles.json" %}', function() {
+    console.log('Particles.js cargado correctamente');
+  });
+</script>
+
+</body>
+</html>

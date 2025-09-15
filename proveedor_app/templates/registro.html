@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<!-- Fondo animado con partículas -->
+<div id="particles-js"></div>
+<div class="registro-bg">
+    <div class="registro-unificado">
+        <div class="registro-form-container">
+            <link rel="stylesheet" href="{% static 'registro/style.css' %}">
+            <img src="{% static 'media/imagenesLogin/logotitulo.png' %}" alt="Logo InnovaFix" class="registro-logo">
+            <h2 class="mb-3 text-center">Crear Cuenta</h2>
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                Por favor, corrige los errores en el formulario.
+            </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="mb-2">
+                    <label for="{{ form.username.id_for_label }}" class="form-label">Nombre de usuario</label>
+                    {% render_field form.username class="form-control" %}
+                    {% for error in form.username.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-2">
+                    <label for="{{ form.password1.id_for_label }}" class="form-label">Contraseña</label>
+                    {% render_field form.password1 class="form-control" %}
+                    {% for error in form.password1.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-2">
+                    <label for="{{ form.password2.id_for_label }}" class="form-label">Confirmar contraseña</label>
+                    {% render_field form.password2 class="form-control" %}
+                    {% for error in form.password2.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-amarillo w-100 mt-2">Registrarse</button>
+            </form>
+            <div class="mt-2 text-center">
+                ¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a>
+            </div>
+        </div>
+        <div class="registro-img-container">
+            <img src="{% static 'media/imagenesLogin/logoregistro.png' %}" alt="Imagen registro" class="registro-img">
+        </div>
+    </div>
+</div>
+{% endblock %}

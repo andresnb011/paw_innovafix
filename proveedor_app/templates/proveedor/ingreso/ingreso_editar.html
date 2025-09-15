@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Editar Ingreso{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Editar Ingreso</h2>
+
+    <form method="POST" id="form-editar-ingreso">
+        {% csrf_token %}
+
+        <!-- Campos principales del Ingreso -->
+        <div class="row mb-3">
+            {% for field in form %}
+                <div class="col-md-6">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <hr>
+
+        <!-- Productos asociados -->
+        <h5 class="mb-3">Productos asociados</h5>
+        {{ formset.management_form }}
+
+        <table class="table table-bordered table-striped" id="formset-table">
+            <thead>
+                <tr>
+                    {% for field in formset.forms.0.visible_fields %}
+                        <th>{{ field.label }}</th>
+                    {% endfor %}
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            <tbody id="formset-container">
+                {% for f in formset.forms %}
+                <tr class="producto-fila">
+                    {% for field in f.visible_fields %}
+                        <td>{{ field }}</td>
+                    {% endfor %}
+                    <td>{{ f.DELETE }}</td>
+
+                    {% for hidden in f.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Botón agregar producto -->
+        <button type="button" class="btn btn-secondary mb-3" id="add-product">
+            <i class="fa fa-plus"></i> Agregar Producto
+        </button>
+
+<!-- Plantilla oculta para nuevos productos -->
+<template id="empty-form">
+    <tr class="producto-fila">
+        {% for field in formset.empty_form.visible_fields %}
+            <td>{{ field }}</td>
+        {% endfor %}
+        <td>
+            <button type="button" class="btn btn-danger btn-sm remove-new">Eliminar</button>
+        </td>
+        {% for hidden in formset.empty_form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+    </tr>
+</template>
+
+        
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a href="{% url 'ingreso_listar' %}" class="btn btn-outline-danger">Cancelar</a>
+    </form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const container = document.querySelector("#formset-container");
+    const addButton = document.querySelector("#add-product");
+    const totalForms = document.querySelector("#id_producto_set-TOTAL_FORMS");
+    const emptyFormHtml = document.querySelector("#empty-form").innerHTML;
+
+    if (!container || !addButton || !totalForms) return;
+
+addButton.addEventListener("click", function (e) {
+    e.preventDefault();
+    const index = parseInt(totalForms.value, 10);
+    const template = document.querySelector("#empty-form").content.cloneNode(true);
+    const html = template.firstElementChild.outerHTML.replace(/__prefix__/g, index);
+    container.insertAdjacentHTML("beforeend", html);
+    totalForms.value = index + 1;
+});
+
+    container.addEventListener("click", function(e){
+        if (e.target.classList.contains("remove-new")) {
+            e.target.closest(".producto-fila").remove();
+        }
+    });
+});
+</script>
+</div>
+{%endblock%}
